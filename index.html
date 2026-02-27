@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UNIVENT - Event Management</title>
+  <script src="https://unpkg.com/scrollreveal"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      position: relative;
+      background-image: url('l.jpg'); /* Your background image path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6); /* Overlay for contrast */
+      z-index: -1;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background-color: rgba(0, 0, 0, 0.85);
+      position: sticky;
+      top: 0;
+      
+      z-index: 1000;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn {
+      background-color: #ffffff;
+      color: #000;
+    }
+
+    .login-btn:hover {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 7rem 2rem 3rem;
+      margin-top: 60px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .hero h2 {
+      font-size: 5rem;
+      margin-top: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 10px #4d9de0, 0 0 20px #3a6ea5;
+    }
+
+    .hero p.bio {
+      margin: 2rem auto 1rem;
+      max-width: 750px;
+      font-size: 1.2rem;
+      color: #f1f1f1;
+      text-shadow: 0 0 8px rgba(0,0,0,0.9);
+    }
+
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 4rem 2rem;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 350px;
+      flex: 1 1 300px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transform: translateY(100px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .card h2 {
+      color: #4da6ff;
+      margin-bottom: 1rem;
+    }
+
+    .card ul, .card p {
+      color: #eeeeee;
+    }
+
+    .extra {
+      padding: 3rem 2rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.7);
+      margin: 2rem auto;
+      max-width: 900px;
+      border-radius: 12px;
+      opacity: 0;
+      transform: translateY(100px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .extra h3 {
+      font-size: 2rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .extra p {
+      font-size: 1.1rem;
+      color: #dddddd;
+    }
+
+    .quote {
+      text-align: center;
+      font-size: 1.3rem;
+      font-style: italic;
+      padding: 3rem 2rem;
+      color: #f0f0f0;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding: 2rem;
+      background-color: rgba(0, 0, 0, 0.8);
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      border-radius: 12px;
+    }
+
+    .stat h2 {
+      font-size: 2.5rem;
+      color: #4da6ff;
+    }
+
+    .stat p {
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    .socials a {
+      color: #ffffff;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover {
+      color: #4da6ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #aaa;
+      margin-top: auto;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-right {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 1rem;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero h2 {
+        font-size: 3rem;
+      }
+      .card-container {
+        flex-direction: column;
+        padding: 2rem 1rem;
+      }
+      .stats {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">UNIVENT</div>
+    <div class="nav-right">
+      <a href="auth.php" class="btn login-btn">Login</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>Welcome to</h1>
+    <h2>UNIVENT</h2>
+    <p class="bio">We don’t just manage events—we define the rhythm of university life. UNIVENT empowers students, volunteers, and organizers to turn gatherings into unforgettable campus stories. Let your journey begin here.</p>
+  </header>
+
+  <section class="card-container">
+    <div class="card">
+      <h2>About Us</h2>
+      <p>UNIVENT is a powerful platform for students, organizers, volunteers, and hall managers to manage and explore all university events at Kathmandu University.</p>
+    </div>
+    <div class="card">
+      <h2>Our Services</h2>
+      <ul>
+        <li>Event Listing and Management</li>
+        <li>Volunteer and Organizer Registration</li>
+        <li>Hall Booking and Scheduling</li>
+        <li>Past and Upcoming Event Search</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Contact Us</h2>
+      <p>Email: univent69@gmail.com</p>
+      <p>Phone: 9822376379</p>
+    </div>
+  </section>
+
+  <section class="extra">
+    <h3>Why Choose UNIVENT?</h3>
+    <p>At UNIVENT, we inspire excellence in every detail. Whether you lead, volunteer, or attend — we ensure that every university event becomes a moment worth remembering.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <h2>3+</h2>
+      <p>Years of Experience</p>
+    </div>
+    <div class="stat">
+      <h2>20+</h2>
+      <p>Events Managed</p>
+    </div>
+    <div class="stat">
+      <h2>10,000+</h2>
+      <p>Attendees</p>
+    </div>
+    <div class="stat">
+      <h2>1</h2>
+      <p>University - Kathmandu University</p>
+    </div>
+  </section>
+
+  <div class="quote">
+    “The only way to do great work is to love what you do.” – Steve Jobs
+  </div>
+
+  <div class="socials">
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <footer>
+    Made with ❤️ by UNIVENT Team
+  </footer>
+
+  <script>
+    ScrollReveal().reveal('.hero h1', {
+      distance: '100px', origin: 'left', duration: 1000, easing: 'ease-in-out'
+    });
+    ScrollReveal().reveal('.hero h2', {
+      distance: '100px', origin: 'left', duration: 1000, delay: 400, easing: 'ease-in-out'
+    });
+    ScrollReveal().reveal('.hero p.bio', {
+      distance: '100px', origin: 'left', duration: 1000, delay: 800, easing: 'ease-in-out'
+    });
+    setTimeout(() => {
+      const cards = document.querySelectorAll('.card, .extra');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, index * 400);
+      });
+    }, 2200);
+  </script>
+
+</body>
+</html>
